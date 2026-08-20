@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no"
+    />
+    <title>Proposal Website</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Quicksand:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="hearts-field" id="heartsField" aria-hidden="true"></div>
+
+    <audio id="bgMusic" loop preload="auto">
+      <source src="/assets/music/perfect.mp3" type="audio/mpeg" />
+    </audio>
+    <button id="musicToggle" class="music-toggle" aria-label="Toggle music">
+      <span id="musicIcon">🔇</span>
+    </button>
+
+    <nav class="progress-dots" id="progressDots" aria-hidden="true"></nav>
+
+    <main id="app">
+      <section
+        class="step active"
+        id="step-0"
+        data-bg="https://placehold.co/900x1600/ffd6e8/5b3a5c?text=Landing+Background"
+      >
+        <div class="card fade-in-up">
+          <p class="eyebrow">a very important message for</p>
+          <h1 class="script-heading">My Sweetheart</h1>
+          <p class="lede">
+            I made you a little something. It's silly, it's sappy,<br />and it
+            might take a few minutes.
+          </p>
+          <p class="lede small">(worth it, I promise)</p>
+          <button class="btn btn-primary" data-next>
+            Okay, I'm intrigued →
+          </button>
+        </div>
+      </section>
+
+      <section
+        class="step"
+        id="step-1"
+        data-bg="https://placehold.co/900x1600/e6d9f2/5b3a5c?text=Step+1+Background"
+      >
+        <div class="card fade-in-up">
+          <p class="eyebrow">step one</p>
+          <h2>Are you ready for this?</h2>
+          <p class="lede">Just tap the button below. Should be easy.</p>
+          <div class="dodge-zone" id="dodgeZone">
+            <button class="btn btn-dodge" id="dodgeBtn">Yes, I'm ready</button>
+          </div>
+          <p class="hint" id="dodgeHint">tap it, I dare you</p>
+        </div>
+      </section>
+
+      <div class="transition-screen" id="transition-1">
+        <!-- GIF PLACEHOLDER 1 — swap src -->
+        <img
+          class="transition-gif"
+          src="https://media.giphy.com/media/3o7aCTPPm4OHfRLSH6/giphy.gif"
+          alt="funny reaction gif placeholder"
+        />
+        <p class="transition-caption">okay okay, impressive reflexes</p>
+        <button class="btn btn-primary" data-next>Continue →</button>
+      </div>
+
+      <section
+        class="step"
+        id="step-2"
+        data-bg="https://placehold.co/900x1600/fff3e0/5b3a5c?text=Step+2+Background"
+      >
+        <div class="card fade-in-up">
+          <p class="eyebrow">step two</p>
+          <h2>Calculating compatibility...</h2>
+          <div class="loading-bar-track">
+            <div class="loading-bar-fill" id="loadingFill"></div>
+          </div>
+          <p class="loading-status" id="loadingStatus">initializing...</p>
+        </div>
+      </section>
+
+      <div class="transition-screen" id="transition-2">
+        <!-- GIF PLACEHOLDER 2 — swap src -->
+        <img
+          class="transition-gif"
+          src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif"
+          alt="funny celebration gif placeholder"
+        />
+        <p class="transition-caption">the math checks out</p>
+        <button class="btn btn-primary" data-next>Continue →</button>
+      </div>
+
+      <section
+        class="step"
+        id="step-3"
+        data-bg="https://placehold.co/900x1600/ffe3ec/5b3a5c?text=Step+3+Background"
+      >
+        <div class="card wide fade-in-up">
+          <p class="eyebrow">step three</p>
+          <h2 class="script-heading">a letter, and some flowers</h2>
+          <p class="lede small" id="envelopePrompt">
+            tap the envelope to open it
+          </p>
+
+          <div class="envelope-wrap">
+            <button class="envelope" id="envelope" aria-label="Open the letter">
+              <span class="envelope-flap"></span>
+              <span class="envelope-seal">💌</span>
+            </button>
+
+            <div class="letter" id="letterPaper">
+              <p>Noor</p>
+              <p>I love you.</p>
+              <p>
+                That's really all I wanted to say. But I'll say more anyway.
+              </p>
+              <p>
+                You're the first thing I think about when I wake up and the last
+                thing on my mind before I sleep. You make ordinary days feel
+                like they matter. You make me feel like I matter.
+              </p>
+              <p>
+                I don't need big gestures or perfect moments. I just need you.
+                Your laugh. Your hand in mine.
+              </p>
+              <p>That's it. That's all.</p>
+              <p>I love you. Just you. Always you.</p>
+              <p>Aatif</p>
+            </div>
+          </div>
+
+          <div class="inline-gif-wrap small" id="letterGifWrap" hidden>
+            <img
+              class="inline-gif"
+              src="https://media.giphy.com/media/l0HlNaQ6gWfllcjDO/giphy.gif"
+              alt="sweet reaction gif placeholder"
+            />
+          </div>
+
+          <p class="lede small" id="flowersPrompt" hidden>
+            now pick a few flowers for yourself
+          </p>
+          <div class="flower-row" id="flowerRow" hidden>
+            <button class="flower-bud" data-flower="1" aria-label="Flower 1">
+              🌱
+            </button>
+            <button class="flower-bud" data-flower="2" aria-label="Flower 2">
+              🌱
+            </button>
+            <button class="flower-bud" data-flower="3" aria-label="Flower 3">
+              🌱
+            </button>
+            <button class="flower-bud" data-flower="4" aria-label="Flower 4">
+              🌱
+            </button>
+            <button class="flower-bud" data-flower="5" aria-label="Flower 5">
+              🌱
+            </button>
+          </div>
+
+          <button class="btn btn-primary" data-next id="letterNextBtn" disabled>
+            Continue →
+          </button>
+        </div>
+      </section>
+
+      <div class="transition-screen" id="transition-3">
+        <img
+          class="transition-gif"
+          src="https://media.giphy.com/media/xUPGcguWZHRC2HyBRS/giphy.gif"
+          alt="funny nostalgic gif placeholder"
+        />
+        <p class="transition-caption">
+          okay, one more soft moment before I test you
+        </p>
+        <button class="btn btn-primary" data-next>Continue →</button>
+      </div>
+
+      <section
+        class="step"
+        id="step-4"
+        data-bg="https://placehold.co/900x1600/f0e6f5/5b3a5c?text=Step+4+Background"
+      >
+        <div class="card wide fade-in-up">
+          <p class="eyebrow">step four</p>
+          <h2 class="script-heading">a few reasons, out of many</h2>
+          <p class="lede small">tap each card to flip it</p>
+
+          <div class="reasons-grid" id="reasonsGrid">
+            <div class="reason-card" data-reason="1">
+              <div class="reason-face reason-front">01</div>
+              <div class="reason-face reason-back">
+                <img
+                  class="reason-gif"
+                  src="https://media.giphy.com/media/3o6Zt6ML6BklcajjsA/giphy.gif"
+                  alt="cute reaction gif placeholder"
+                />
+                <p>
+                  You laugh at your own jokes before you even finish telling
+                  them.
+                </p>
+              </div>
+            </div>
+            <div class="reason-card" data-reason="2">
+              <div class="reason-face reason-front">02</div>
+              <div class="reason-face reason-back">
+                <img
+                  class="reason-gif"
+                  src="https://media.giphy.com/media/xT9IgzoKnwFNmISR8I/giphy.gif"
+                  alt="cute reaction gif placeholder"
+                />
+                <p>You remember tiny details I mentioned once, months ago.</p>
+              </div>
+            </div>
+            <div class="reason-card" data-reason="3">
+              <div class="reason-face reason-front">03</div>
+              <div class="reason-face reason-back">
+                <img
+                  class="reason-gif"
+                  src="https://media.giphy.com/media/l0HlvtIPzPdt2usKs/giphy.gif"
+                  alt="cute reaction gif placeholder"
+                />
+                <p>You make an ordinary Tuesday feel like an event.</p>
+              </div>
+            </div>
+            <div class="reason-card" data-reason="4">
+              <div class="reason-face reason-front">04</div>
+              <div class="reason-face reason-back">
+                <img
+                  class="reason-gif"
+                  src="https://media.giphy.com/media/3orieWY8XoGl2vTKMc/giphy.gif"
+                  alt="cute reaction gif placeholder"
+                />
+                <p>
+                  You are weirdly, aggressively competitive at every game we've
+                  ever played.
+                </p>
+              </div>
+            </div>
+            <div class="reason-card" data-reason="5">
+              <div class="reason-face reason-front">05</div>
+              <div class="reason-face reason-back">
+                <img
+                  class="reason-gif"
+                  src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif"
+                  alt="cute reaction gif placeholder"
+                />
+                <p>You've never once made me feel like too much.</p>
+              </div>
+            </div>
+            <div class="reason-card" data-reason="6">
+              <div class="reason-face reason-front">06</div>
+              <div class="reason-face reason-back">
+                <img
+                  class="reason-gif"
+                  src="https://media.giphy.com/media/g9582DNuQppxC/giphy.gif"
+                  alt="cute reaction gif placeholder"
+                />
+                <p>You're my favorite person to do absolutely nothing with.</p>
+              </div>
+            </div>
+          </div>
+
+          <button
+            class="btn btn-primary"
+            data-next
+            id="reasonsNextBtn"
+            disabled
+          >
+            Okay, keep going →
+          </button>
+        </div>
+      </section>
+
+      <div class="transition-screen" id="transition-4">
+        <img
+          class="transition-gif"
+          src="https://media.giphy.com/media/xT9IgG50Fb7Mi0prBC/giphy.gif"
+          alt="swoony gif placeholder"
+        />
+        <p class="transition-caption">okay your turn, quick game</p>
+        <button class="btn btn-primary" data-next>Continue →</button>
+      </div>
+
+      <section
+        class="step"
+        id="step-5"
+        data-bg="https://placehold.co/900x1600/ffe8d9/5b3a5c?text=Step+5+Background"
+      >
+        <div class="card fade-in-up">
+          <p class="eyebrow">step five</p>
+          <h2>This or that</h2>
+          <p class="lede small" id="totCounter">pair 1 of 6</p>
+
+          <div class="tot-pair" id="totPair">
+            <button class="tot-option" id="totLeft"></button>
+            <span class="tot-or">or</span>
+            <button class="tot-option" id="totRight"></button>
+          </div>
+          <p class="hint" id="totFeedback">&nbsp;</p>
+        </div>
+      </section>
+
+      <div class="transition-screen" id="transition-5">
+        <img
+          class="transition-gif"
+          src="https://media.giphy.com/media/3o7aCTPPm4OHfRLSH6/giphy.gif"
+          alt="playful gif placeholder"
+        />
+        <p class="transition-caption">we are disgustingly compatible</p>
+        <button class="btn btn-primary" data-next>Continue →</button>
+      </div>
+
+      <section
+        class="step"
+        id="step-6"
+        data-bg="https://placehold.co/900x1600/e6d9f2/5b3a5c?text=Step+6+Background"
+      >
+        <div class="card wide fade-in-up">
+          <p class="eyebrow">step six</p>
+          <h2>Pop quiz. Don't panic.</h2>
+          <div id="quizContainer"></div>
+        </div>
+      </section>
+
+      <div class="transition-screen" id="transition-6">
+        <img
+          class="transition-gif"
+          src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif"
+          alt="funny you-passed gif placeholder"
+        />
+        <p class="transition-caption">you passed. barely. (100%, obviously)</p>
+        <button class="btn btn-primary" data-next>Continue →</button>
+      </div>
+
+      <section
+        class="step"
+        id="step-7"
+        data-bg="https://placehold.co/900x1600/fff8f0/5b3a5c?text=Step+7+Background"
+      >
+        <div class="card fade-in-up">
+          <p class="eyebrow">step seven</p>
+          <h2 class="script-heading">okay. for real now.</h2>
+
+          <div class="inline-gif-wrap small">
+            <img
+              class="inline-gif"
+              src="https://media.giphy.com/media/l0HlNaQ6gWfllcjDO/giphy.gif"
+              alt="soft romantic gif placeholder"
+            />
+          </div>
+
+          <div class="confession-text" id="confessionText">
+            <p>
+              My Love, I wasn't planning on saying all of this so directly — but
+              you deserve more than hints and half-sentences. You deserve the
+              full thing.
+            </p>
+            <p>
+              From the very beginning, being around you has made ordinary days
+              feel like they mattered more. Not because you did anything
+              extraordinary — but because you simply existed, and that was
+              enough to change everything.
+            </p>
+            <p>
+              You are, without competition, the kindest and funniest and most
+              infuriatingly charming person I have ever met. And I don't say
+              that lightly. I say it because I've met a lot of people, and none
+              of them have ever made me feel the way you do.
+            </p>
+            <p>
+              You make hard days easier just by being in them. And good days?
+              They don't feel complete unless I get to share them with you.
+              You're the first person I want to call. The last person I want to
+              say goodnight to. The only person I want beside me when the world
+              gets quiet.
+            </p>
+            <p>
+              Every plan I make for the future, you're already in it. Not as an
+              idea. As a given. As the only thing I'm certain about.
+            </p>
+            <p>
+              So I built you this ridiculous website to say the thing I actually
+              mean — the thing I hope you already know, but deserve to hear
+              properly:
+            </p>
+            <p
+              style="
+                font-size: 1.5rem;
+                font-weight: bold;
+                margin-top: 1.5rem;
+                letter-spacing: 0.5px;
+              "
+            >
+              I love you. Completely. Intentionally. Forever.
+            </p>
+            <p style="margin-top: 0.5rem; font-style: italic; color: #555">
+              That's not a confession. That's a promise.
+            </p>
+          </div>
+          <button
+            class="btn btn-primary"
+            id="confessionNextBtn"
+            data-next
+            style="display: none"
+          >
+            There's one more thing →
+          </button>
+        </div>
+      </section>
+
+      <!-- ============================================================
+       STEP 8 — THE PROPOSAL
+       ============================================================ -->
+      <section
+        class="step"
+        id="step-8"
+        data-bg="https://placehold.co/900x1600/ffd6e8/5b3a5c?text=Step+8+Background"
+      >
+        <div class="card fade-in-up">
+          <p class="eyebrow gold">the actual question</p>
+          <h1 class="proposal-question">
+            Out of all the people in the world, you're the one I don't want to live without—so I'm asking you, will you officially be mine?
+          </h1>
+          <div class="proposal-buttons">
+            <button class="btn btn-primary btn-yes" id="yesBtn">
+              Yes, obviously
+            </button>
+            <button class="btn btn-no" id="noBtn">No</button>
+          </div>
+          <p class="hint" id="noHint"></p>
+        </div>
+      </section>
+
+      <!-- ============================================================
+       FINALE — CELEBRATION
+       ============================================================ -->
+      <section class="step" id="step-finale">
+        <canvas id="confettiCanvas"></canvas>
+        <div class="card fade-in-up">
+          <p class="eyebrow gold">you said yes</p>
+          <h1 class="script-heading big">YOU SAID YES!! 🎉</h1>
+          <p class="lede">
+            Noor, thank you for making my whole heart make sense.
+          </p>
+          <p class="lede small">Now let's go tell literally everyone.(Joking let's keep it private, hehe)</p>
+          <!-- GIF PLACEHOLDER 15 — swap src -->
+          <img
+            class="finale-gif"
+            src="https://media.giphy.com/media/g9582DNuQppxC/giphy.gif"
+            alt="celebration gif placeholder"
+          />
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
