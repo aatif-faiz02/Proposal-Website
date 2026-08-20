@@ -155,7 +155,10 @@ function spawnHearts() {
 }
 
 /* ================================================================
-   MUSIC TOGGLE
+   MUSIC — starts on the first tap anywhere (browsers block true
+   autoplay-with-sound, so this is the closest legal equivalent:
+   it plays automatically the instant she interacts with the page
+   at all, not just when she taps the music icon)
    ================================================================ */
 function setupMusic() {
   const audio = document.getElementById("bgMusic");
@@ -163,20 +166,40 @@ function setupMusic() {
   const icon = document.getElementById("musicIcon");
   let playing = false;
 
+  function startMusic() {
+    if (playing) return;
+    audio.play().then(() => {
+      playing = true;
+      icon.textContent = "🔊";
+    }).catch(() => {
+      // autoplay blocked — she can still start it manually via the toggle
+    });
+  }
+
+  // one-time listener: first tap/click ANYWHERE on the page starts the music
+  document.addEventListener("click", function firstInteraction(e) {
+    if (e.target.closest("#musicToggle")) return; // let the toggle's own handler manage that click
+    startMusic();
+  }, { once: true });
+
   btn.addEventListener("click", () => {
     if (playing) {
       audio.pause();
       icon.textContent = "🔇";
+      playing = false;
     } else {
-      audio.play().catch(() => {});
-      icon.textContent = "🔊";
+      startMusic();
     }
-    playing = !playing;
   });
 }
 
 /* ================================================================
    STEP 1 — DODGE BUTTON
+   (fixed: previously used separate mouseenter + click + touchstart
+   listeners, which could double-fire or chain-react if the button
+   randomly relocated under the cursor, sometimes skipping the
+   dodge animation entirely. Now uses a single pointer-based flow
+   with a short cooldown so each interaction only dodges once.)
    ================================================================ */
 function setupDodgeButton() {
   const zone = document.getElementById("dodgeZone");
@@ -184,6 +207,7 @@ function setupDodgeButton() {
   const hint = document.getElementById("dodgeHint");
   const MAX_DODGES = 5;
   let dodgeCount = 0;
+  let cooling = false;
 
   function moveButton() {
     const zoneRect = zone.getBoundingClientRect();
@@ -197,6 +221,8 @@ function setupDodgeButton() {
   }
 
   function dodge() {
+    if (cooling) return;
+    cooling = true;
     dodgeCount++;
     moveButton();
     if (dodgeCount >= MAX_DODGES) {
@@ -204,13 +230,19 @@ function setupDodgeButton() {
     } else {
       hint.textContent = "so close! (" + dodgeCount + "/" + MAX_DODGES + ")";
     }
+    setTimeout(() => { cooling = false; }, 300);
   }
 
-  btn.addEventListener("mouseenter", () => {
+  // mouse users: button runs away as the cursor approaches, with a
+  // cooldown so it can't chain-dodge itself into completion instantly
+  btn.addEventListener("pointerenter", (e) => {
+    if (e.pointerType !== "mouse") return;
     if (dodgeCount < MAX_DODGES) dodge();
   });
 
-  btn.addEventListener("click", (e) => {
+  // unified tap/click for mouse, touch, and pen — this is the one
+  // event that actually advances the step once dodges are used up
+  btn.addEventListener("pointerdown", (e) => {
     if (dodgeCount < MAX_DODGES) {
       e.preventDefault();
       dodge();
@@ -218,13 +250,6 @@ function setupDodgeButton() {
       showScreen("transition-1");
     }
   });
-
-  btn.addEventListener("touchstart", (e) => {
-    if (dodgeCount < MAX_DODGES) {
-      e.preventDefault();
-      dodge();
-    }
-  }, { passive: false });
 }
 
 /* ================================================================
@@ -264,51 +289,29 @@ function startFakeLoading() {
 }
 
 /* ================================================================
-   STEP 3 — LETTER + FLOWERS
+   STEP 3 — LETTER
+   (flowers removed; envelope bug fixed so the letter stays hidden
+   until it's actually tapped open)
    ================================================================ */
-const BLOOMED_FLOWERS = ["🌸", "🌷", "🌹", "🌺", "🌻"];
-
-function setupLetterAndFlowers() {
+function setupLetter() {
   const envelope = document.getElementById("envelope");
   const letter = document.getElementById("letterPaper");
   const envelopePrompt = document.getElementById("envelopePrompt");
   const letterGifWrap = document.getElementById("letterGifWrap");
-  const flowersPrompt = document.getElementById("flowersPrompt");
-  const flowerRow = document.getElementById("flowerRow");
   const nextBtn = document.getElementById("letterNextBtn");
-  const buds = flowerRow.querySelectorAll(".flower-bud");
 
-  let letterOpened = false;
-  const bloomed = new Set();
-
-  function checkComplete() {
-    if (letterOpened && bloomed.size >= buds.length) {
-      nextBtn.disabled = false;
-    }
-  }
+  let opened = false;
 
   envelope.addEventListener("click", () => {
-    if (letterOpened) return;
-    letterOpened = true;
+    if (opened) return;
+    opened = true;
     envelope.classList.add("opened");
     envelopePrompt.textContent = "";
     setTimeout(() => {
       letter.hidden = false;
       letterGifWrap.hidden = false;
-      flowersPrompt.hidden = false;
-      flowerRow.hidden = false;
-      checkComplete();
+      nextBtn.disabled = false;
     }, 350);
-  });
-
-  buds.forEach((bud, i) => {
-    bud.addEventListener("click", () => {
-      if (bud.classList.contains("bloomed")) return;
-      bud.textContent = BLOOMED_FLOWERS[i % BLOOMED_FLOWERS.length];
-      bud.classList.add("bloomed");
-      bloomed.add(i);
-      checkComplete();
-    });
   });
 }
 
@@ -605,7 +608,7 @@ document.addEventListener("DOMContentLoaded", () => {
   spawnHearts();
   setupMusic();
   setupDodgeButton();
-  setupLetterAndFlowers();
+  setupLetter();
   setupReasonsWhy();
   setupProposal();
   updateProgressDots("step-0");

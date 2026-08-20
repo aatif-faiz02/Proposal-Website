@@ -212,6 +212,7 @@ button { font-family: var(--font-body); border: none; cursor: pointer; }
   font-weight: 700;
   box-shadow: 0 10px 24px rgba(255,182,200,0.6);
   transition: top .25s ease, left .25s ease;
+  touch-action: manipulation;
 }
 
 /* ================================================================
@@ -239,7 +240,7 @@ button { font-family: var(--font-body); border: none; cursor: pointer; }
 }
 
 /* ================================================================
-   STEP 3 — A LETTER, AND SOME FLOWERS
+   STEP 3 — A LETTER FOR YOU
    ================================================================ */
 .envelope-wrap {
   position: relative;
@@ -314,34 +315,6 @@ button { font-family: var(--font-body); border: none; cursor: pointer; }
 @keyframes letterRise {
   from { opacity: 0; transform: translateY(20px) scale(0.96); }
   to   { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-.flower-row {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  margin: 6px 0 20px;
-}
-.flower-bud {
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: var(--white);
-  font-size: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 6px 14px rgba(91,58,92,0.12);
-  transition: transform .2s ease;
-}
-.flower-bud.bloomed {
-  animation: bloomPop .4s ease;
-  background: linear-gradient(135deg, var(--blush), var(--lavender));
-}
-@keyframes bloomPop {
-  0%   { transform: scale(0.7); }
-  60%  { transform: scale(1.25); }
-  100% { transform: scale(1); }
 }
 
 .btn:disabled { opacity: 0.4; cursor: not-allowed; }
@@ -453,7 +426,7 @@ button { font-family: var(--font-body); border: none; cursor: pointer; }
 }
 
 /* ================================================================
-   STEP 6 — QUIZ (renumbered from step 4)
+   STEP 6 — QUIZ
    ================================================================ */
 .quiz-question { font-size: 17px; font-weight: 600; margin: 18px 0 14px; }
 .quiz-options { display: flex; flex-direction: column; gap: 10px; }
@@ -491,7 +464,7 @@ button { font-family: var(--font-body); border: none; cursor: pointer; }
 }
 
 /* ================================================================
-   STEP 5 — CONFESSION
+   STEP 7 — CONFESSION
    ================================================================ */
 .confession-text p {
   opacity: 0;
@@ -503,7 +476,7 @@ button { font-family: var(--font-body); border: none; cursor: pointer; }
 .confession-text p.revealed { opacity: 1; transform: translateY(0); }
 
 /* ================================================================
-   STEP 6 — PROPOSAL
+   STEP 8 — PROPOSAL
    ================================================================ */
 .proposal-question {
   font-size: 32px;
